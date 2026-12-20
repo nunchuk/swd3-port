@@ -7,6 +7,42 @@ All notable changes to this project are documented here, following the
 
 ### Added
 
+- `site/`: the fan site 軒轅劍參粉絲站 for swd3.201284.xyz, like rich4-port's and pal1-port's: seven pages in the
+  nav (首頁, 下載, 故事, 人物, 玩法, 版本, 關於本作) and the 全文校對 subpage, in Traditional Chinese, plain HTML and one
+  stylesheet, with no scripts, analytics or anything from other sites (each page's Content-Security-Policy enforces
+  it). Why: the owner wants a fan site for the game itself, which also stresses that the Switch release is the same
+  remaster as Steam's, so the problems Steam players complain about are the ones this build fixes.
+  - The look is new, not the sister sites' Windows 98 one: rice paper and an old map, ink, indigo and vermilion,
+    misty ridges for the title's 雲和山, a seal for 粉絲站 and 楷書 headings, from the key art (the owner asked to see
+    an ink-wash style, and kept it). The pages keep pal1's markup and class names, so pal1's look can replace
+    `site.css` alone.
+  - 下載 is rich4's download dialog (file name, size, SHA-256 of the 2026-12-19 build `286d9845`, and its install
+    steps from the DMG's own README), with a button to this repository's latest release, which does not exist, so
+    nothing downloads (the owner's choice, as rich4's draft release). The page also holds everything about the
+    build: what it is, the Mac keys, the Steam comparison and every before/after picture.
+  - 下載's comparisons and the 全文校對 subpage were first this README translated sentence by sentence, with a script
+    checking that every number and line id on them is in the README, then condensed (see Changed). The other pages were written from the game's own 1999
+    text and disc documents (as transcribed by the 天幻網 fan site), zh.wikipedia, the Steam store and its
+    announcements, Nintendo's and Microsoft's store pages, Softstar's pages in the Internet Archive and the press of
+    the time, and then fact-checked against them (17 corrections, among them spoilers outside the folded blocks and
+    the heroine-naming date).
+  - The home page plays the owner's 26.6 s silent recording of the build on a Mac (1280x720, H.264, 5.4 MB), as
+    rich4's does; its page alone allows `media-src 'self'`.
+  - 版本 sets the 1999 original (the screenshots of Steam's free 1999 DVD version), the 2023 remaster and this build
+    side by side: the start screen, a dialogue, the battle commands and the status page.
+  - Pictures of the game are in Traditional Chinese throughout, at the owner's request, which retired the Steam
+    store's English screenshots. The remaster and the build were captured at the same frames of one scripted route
+    (the opening in Venice, the first battle, every menu page): the build from the 2026-12-19 DMG, the remaster from
+    a copy with its mods removed, both run headless through nxnative's `DM_CTL` and `DM_NVN_SHOT` under a separate
+    home folder, so the owner's saves were never touched. The battles were then shot again from a copy of the
+    owner's save in the Venice sewer (the owner's report): in the opening's first battle the game itself puts 賽特
+    on the left, while in every other battle the party stands on the right; the owner's save files hashed the same
+    before and after.
+  - Official art, downscaled and shown without source captions (the owner's choice): the eShop key art (the home
+    page banner, at 800 px, and the link preview), the vertical cover, portraits cropped from both, the 1999 disc's
+    character portraits, the developers' 1999 diary pictures (Damascus, 長安, character and monster designs, the
+    cover sketch, the capture of a monster in the 煉妖壺), the 1999 item and monster cards, and remaster screenshots
+    from the Nintendo Hong Kong, Steam and Microsoft stores with Chinese or no text. The favicon is the app icon.
 - `README.md`, section "The same remaster as on Steam": Steam's own modding manual says the remaster is the 1999
   source reworked for several platforms and names the files the build changes (`script_index.ssmod`,
   `Resource\fontType_index.ext`), and a table of three Steam complaints this build fixes. Why: Steam's reviews are
@@ -38,6 +74,16 @@ All notable changes to this project are documented here, following the
   conventions section is removed, because the repository holds no code. It now also covers the website: its rules
   (Traditional Chinese, no build step, a 下載 page whose release link downloads nothing, no outside links or loads), its art, the Pages workflow and the
   commit identity.
+- `site/`: the text is about a quarter shorter (32,300 to 23,900 visible characters), at the owner's request after
+  two reviews found it wordy, the build's part most: about 10,400 characters, four to five times the sister sites',
+  much of it the README's engineering detail translated. Each fact now has one place (the same-remaster argument and
+  the Steam review counts on 下載 and 版本, the 1,556 corrections on 校對), the engineering detail is left to this
+  README, and the game pages lost repeated source names and notes that restated their pictures. The reviews also found
+  what a shorter text must not lose, now on the pages: 下載 says the full-text proofreading was done by AI, and gives
+  the 604 corrections in Traditional Chinese next to the 1,556, since 944 are in Simplified; no heading says the
+  problems are fixed, since 355 findings are deferred. Two errors were fixed: 玩法 named the battle commands as a fan
+  site does (法術, 絕技), not as the game shows them (奇術, 絕招), and 人物 pointed to a level-up picture that is no
+  longer the first battle's.
 - `README.md`, the crackle at the end of a battle: rewritten for the build's new fix, and the volume change is gone.
   Why: with every gain halved (the earlier build) the owner still heard the crackle. The mix no longer reached full
   scale, so the crackle was not the sum: re-reading the recordings found one-sample dropouts to about zero inside one

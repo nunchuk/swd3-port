@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no">
+<meta name="color-scheme" content="light">
+<title>下載 - 軒轅劍參粉絲站</title>
+<meta name="description" content="下載《軒轅劍參 雲和山的彼端》的 Mac 移植版，附檔案大小、SHA-256 與安裝步驟；並以對照圖說明它對 Switch 版 4.0.6 的改動：文字放大為 1.35 倍、30 fps、補平戰鬥結束時的爆音、改放 1999 年原版的音樂、全文校對的 1,556 處修正（繁體中文 604 處），以及不連網。">
+<link rel="stylesheet" href="site.css">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="下載 - 軒轅劍參粉絲站">
+<meta property="og:description" content="下載《軒轅劍參 雲和山的彼端》的 Mac 移植版，附檔案大小、SHA-256 與安裝步驟；並以對照圖說明它對 Switch 版 4.0.6 的改動：文字放大為 1.35 倍、30 fps、補平戰鬥結束時的爆音、改放 1999 年原版的音樂、全文校對的 1,556 處修正（繁體中文 604 處），以及不連網。">
+<meta property="og:image" content="https://swd3.201284.xyz/keyart.jpg">
+<meta property="og:locale" content="zh_TW">
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="mast">
+  <p class="logo"><a href="index.html">軒轅劍參<span class="seal">粉絲站</span></a></p>
+  <nav class="bar" aria-label="網站導覽">
+    <ul>
+      <li><a class="btn" href="index.html">首頁</a></li>
+      <li><a class="btn" href="download.html" aria-current="page">下載</a></li>
+      <li><a class="btn" href="story.html">故事</a></li>
+      <li><a class="btn" href="characters.html">人物</a></li>
+      <li><a class="btn" href="gameplay.html">玩法</a></li>
+      <li><a class="btn" href="versions.html">版本</a></li>
+      <li><a class="btn" href="about.html">關於本作</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main">
+  <h1>下載</h1>
+  <p>《軒轅劍參 雲和山的彼端》的 Mac 移植版，以 Switch 版 4.0.6 做成。這一頁是下載與安裝說明，也逐項介紹它的改動。</p>
+  <section class="win dlg" aria-labelledby="dl-mac">
+    <h2 class="tb" id="dl-mac">Mac 版</h2>
+    <div class="dlg-body">
+      <p class="file"><img src="media/icon.png" width="256" height="256" alt="軒轅劍參 App 的圖示" fetchpriority="high" decoding="async"> xuan-yuan-sword-mists-beyond-the-mountains-4.0.6-nxnative-2fa14484-macOS-arm64.dmg</p>
+      <dl class="props">
+        <dt>適用</dt>
+        <dd>搭載 Apple 晶片的 Mac，macOS 26.6 或以上版本</dd>
+        <dt>類型</dt>
+        <dd>磁碟映像檔（DMG）</dd>
+        <dt>大小</dt>
+        <dd>2.25 GB（2,253,522,944 位元組）</dd>
+        <dt>SHA-256</dt>
+        <dd><code>3c40b13782615cf2c3495496e126339b68eff8ab271c7e4117753a59e5bffc15</code></dd>
+      </dl>
+      <p class="get"><a class="btn default" href="https://github.com/nunchuk/swd3-port/releases/latest/download/xuan-yuan-sword-mists-beyond-the-mountains-4.0.6-nxnative-2fa14484-macOS-arm64.dmg">下載</a></p>
+    </div>
+  </section>
+  <h2 id="install">安裝</h2>
+  <p>打開 DMG，照著裡面「README.txt」的步驟做：</p>
+  <ol>
+    <li>把「軒轅劍參」拖到「Applications」。</li>
+    <li>第一次打開時，macOS 可能會擋下它：到「系統設定 &gt; 隱私權與安全性」，在「軒轅劍參」那一行按「強制打開」。之後就能直接打開。</li>
+    <li>第一次執行時，macOS 會先檢查 App，大約一分鐘後才出現遊戲視窗：請耐心等候，不要再打開一次。接著遊戲會為這台 Mac 做繪圖的準備，可能先出現進度畫面，然後全黑一陣子；之後再打開就會比較快。</li>
+    <li>存檔在 <code>~/Library/Application Support/Swd3-port/save</code>。</li>
+  </ol>
+  <h2 id="check">檢查檔案</h2>
+  <p>要檢查下載的檔案，在 Mac 的「終端機」對它執行 <code>shasum -a 256</code>，再把印出的值與上面的 SHA-256 比對，例如：</p>
+  <p><code>shasum -a 256 ~/Downloads/xuan-yuan-sword-mists-beyond-the-mountains-4.0.6-nxnative-2fa14484-macOS-arm64.dmg</code></p>
+  <h2 id="port">移植版是什麼</h2>
+  <p id="built">移植版是 nx-silicon 用站長自己的 Switch 版 4.0.6 做成的 Mac App：遊戲程式事先轉成 Apple 晶片的原生程式碼執行，不是一般所說的模擬器。它以開源的 nxnative 為基礎，技術細節見 <a href="https://github.com/nunchuk/swd3-port#how-it-is-built">GitHub 專案頁</a>。</p>
+  <figure class="win fit">
+    <figcaption class="tb">移植版：開始畫面</figcaption>
+    <p class="canvas"><img src="cap-title-port.jpg" width="960" height="540" alt="移植版的開始畫面：白色的背景上，左邊是扛著大劍的賽特和金髮的妮可，右邊是毛筆字「軒轅劍」、一道藍色筆刷、一枚紅印和紅字「雲和山的彼端」，下面是「再續前塵」和「新開序章」兩個選項；左下角是版本號 v4.0-6" loading="lazy" decoding="async"></p>
+  </figure>
+  <p class="note">左下角的 v4.0-6，就是 Switch 版的版本 4.0.6。</p>
+  <h3 id="controls">在 Mac 上的操作</h3>
+  <p>移植版一開啟就直接進入遊戲，語言是繁體中文。鍵盤的按鍵和 Steam 版相同：</p>
+  <div class="tbl" tabindex="0" role="region" aria-labelledby="cap-keys">
+    <table>
+      <caption id="cap-keys">Mac 移植版的鍵盤操作</caption>
+      <thead><tr><th scope="col">動作</th><th scope="col">按鍵</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">移動</th><td>WASD 或方向鍵</td></tr>
+        <tr><th scope="row">確認</th><td>空白鍵或 Return</td></tr>
+        <tr><th scope="row">開啟選單、取消</th><td>Esc</td></tr>
+        <tr><th scope="row">切換跑步與走路</th><td>R</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>兩支 Joy-Con 可以合成一個控制器，和鍵盤一起用。</p>
+  <p class="tip">鍵盤沒有反應時，在遊戲視窗裡點一下：macOS 有時開啟了遊戲，卻沒有切換到它的視窗。</p>
+  <figure class="win fit">
+    <figcaption class="tb">移植版：威尼斯的街道</figcaption>
+    <p class="canvas"><img src="cap-venice-street-port.jpg" width="960" height="540" alt="威尼斯的石板街道：兩旁是屋頂陡斜的房子，街道往上通到一座有石階的圓形平台，賽特走在街上，前方還有一個戴白帽的人" loading="lazy" decoding="async"></p>
+  </figure>
+  <h3 id="network">不連網</h3>
+  <p>線上遊玩與本機無線遊玩、雲端存檔、檢查更新和自動上傳，都在 App 裡關閉了；移植版不會連上網路。</p>
+  <h2 id="changes">改動一覽</h2>
+  <div class="tbl" id="steam" tabindex="0" role="region" aria-labelledby="cap-glance">
+    <table>
+      <caption id="cap-glance">改動一覽</caption>
+      <thead><tr><th scope="col">改動</th><th scope="col">原因</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><a href="#text">文字放大為 1.35 倍</a>，對話框也跟著加寬</th><td>字太小（13 則 Steam 評論）</td></tr>
+        <tr><th scope="row"><a href="#portrait">頭像對話在背景裡提早換行</a></th><td>放大的文字仍須放得進固定寬度的背景</td></tr>
+        <tr><th scope="row"><a href="#fps">30 fps</a></th><td>人物移動太快，或動作像在抽筋（13 則 Steam 評論）</td></tr>
+        <tr><th scope="row"><a href="#typos">全文校對</a>：1,556 處修正（繁體中文 604 處）</th><td>錯字、漏字，或標點符號不見（17 則 Steam 評論）</td></tr>
+        <tr><th scope="row"><a href="#audio">戰鬥結束時的爆音：補平音效的中斷</a></th><td>遊戲本身的一個音效會瞬間中斷</td></tr>
+        <tr><th scope="row"><a href="#music">70 首音樂改放 1999 年原版的檔案</a></th><td>復刻版的音樂取樣率減半，還有 17 首變成單聲道</td></tr>
+        <tr><th scope="row"><a href="#network">不連網</a></th><td>沒有任何東西會連上網路</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>評論數是本站在 2026 年 12 月讀完 Steam 社群頁上全部 1,377 則評論數出來的（見<a href="versions.html#steam">版本</a>頁）。Switch 版和 Steam 版是<a href="versions.html#same">同一個復刻版</a>，這些問題 Switch 版 4.0.6 也都有；本站只在 Switch 版上檢查過，沒有拿 Steam 版比對。</p>
+  <p>對照圖上的「Original」是未經修改的 Switch 版 4.0.6（本頁稱為「Switch 原版」），「nx-silicon」是移植版。</p>
+  <h2 id="text">文字放大</h2>
+  <p>所有文字都放大為 1.35 倍，字型仍是遊戲本身的；對話框也以同一個倍率加寬，所以斷行的位置和原本一樣。下面三組，是兩個版本跑同一段腳本操作時的同一格畫面。</p>
+  <figure class="win fit">
+    <figcaption class="tb">Switch 原版與移植版：對話</figcaption>
+    <p class="canvas"><img src="media/text-dialogue.jpg" width="1100" height="768" alt="酒館裡酒客羅伊的對話，上為 Switch 原版，下為移植版：移植版的字比較大，對話框也比較寬，三行的斷行位置相同" loading="lazy" decoding="async"></p>
+  </figure>
+  <p class="note">上：Switch 原版　下：移植版</p>
+  <figure class="win fit">
+    <figcaption class="tb">Switch 原版與移植版：物品頁</figcaption>
+    <p class="canvas"><img src="media/text-menu.jpg" width="1200" height="1438" alt="選單的物品頁，上為 Switch 原版，下為移植版：移植版的物品清單、下方的說明文字和左上角的人物數值都比較大" loading="lazy" decoding="async"></p>
+  </figure>
+  <p class="note">上：Switch 原版　下：移植版</p>
+  <figure class="win fit">
+    <figcaption class="tb">Switch 原版與移植版：戰鬥勝利與升級</figcaption>
+    <p class="canvas"><img src="media/text-battle.jpg" width="1600" height="858" alt="第一場戰鬥的「戰鬥勝利」框和賽特的升級面板，左為 Switch 原版，右為移植版：移植版的字比較大，框也比較寬" loading="lazy" decoding="async"></p>
+  </figure>
+  <p class="note">左：Switch 原版　右：移植版</p>
+  <h2 id="portrait">頭像對話</h2>
+  <p>有頭像的對話，文字印在一塊固定寬度的半透明背景裡。背景加寬會蓋住右邊的頭像，所以移植版不加寬背景，改為提早換行；遊戲裡的每一頁頭像對話，仍然都放得進背景的四行。</p>
+  <figure class="win fit">
+    <figcaption class="tb">Switch 原版與移植版：頭像對話</figcaption>
+    <p class="canvas"><img src="media/text-portrait.jpg" width="1600" height="788" alt="一位少女的頭像對話，說明天秤座，上為 Switch 原版，下為移植版：移植版的字比較大，在同樣寬的背景裡提早換行，還補上了一個句號" loading="lazy" decoding="async"></p>
+  </figure>
+  <p class="note">上：Switch 原版　下：移植版。這是測試場景：把遊戲本身的頭像對話放到開場的場景裡，讓兩個版本能在同一個時刻比較；移植版那一半也補上了一個漏掉的句號。</p>
+  <h2 id="fps">30 fps</h2>
+  <p>在 60 fps 下，人物跑得明顯太快，遊戲裡也沒有可以調整的設定。移植版改成 30 fps，視窗模式和全螢幕都一樣；站長覺得這樣的跑步速度正合適。</p>
+  <h2 id="audio">戰鬥結束時的爆音</h2>
+  <p>每場戰鬥結束時，聲音都會劈啪作響；站長在其他玩家的 Steam 版影片裡，也聽到類似的爆裂聲。原因出在遊戲本身的一個音效：它的聲音會規律地瞬間中斷。移植版在播放時把這些中斷補平，其他的聲音都維持原樣。</p>
+  <figure class="win fit">
+    <figcaption class="tb">未經填補與移植版：戰鬥結束時的聲音波形</figcaption>
+    <p class="canvas"><a href="media/audio-declick.png"><img src="media/audio-declick.png" width="1600" height="770" alt="第一場戰鬥結束時 15 毫秒的聲音波形，上下兩條：上面未經填補，有 11 個只有一個取樣點的中斷，聲音在那裡掉到接近零；下面是移植版，一個中斷也沒有" loading="lazy" decoding="async"></a></p>
+  </figure>
+  <p class="note">上：未經填補　下：移植版。紅色刻線標出每一個中斷；點圖可看原尺寸。</p>
+  <p>「勝利音樂」和「升級音樂」等幾個音效，檔案本身就有削波（破音），1999 年原版的檔案也一模一樣，所以移植版沒有改動它們。</p>
+  <h2 id="music">1999 年原版的音樂</h2>
+  <p>復刻版把 1999 年原版的音樂重新壓縮成一半的取樣率，11 kHz 以上的高頻聲音因此全部消失，還有 17 首變成單聲道。復刻版的 89 首音樂裡，有 70 首和原版是同一段錄音；移植版把這 70 首換回 1999 年原版自己的檔案（2000 年的 DVD 更新版 1.03，取自站長自己的那份），一個位元組也沒有改。</p>
+  <p>其餘 19 首照舊用復刻版的：4 首兩個版本的內容不同，站長還沒比較完；13 首是復刻版新增的；2 首在兩個版本裡都是無聲。</p>
+  <h3 id="listen">聽聽看</h3>
+  <p>下面是 Map_Ca04 和 Map_Ar09 的前 10 秒，各有兩個版本，都直接從檔案剪下，沒有重新壓縮。這兩首屬於內容不同的那 4 首，移植版目前仍播放復刻版。</p>
+  <div class="vs">
+    <figure class="win">
+      <figcaption class="tb">Map_Ca04</figcaption>
+      <dl class="props">
+        <dt>2023 年復刻版</dt>
+        <dd><audio controls preload="none" src="music-ca04-remaster.mp3" aria-label="Map_Ca04 的前 10 秒，2023 年復刻版">您的瀏覽器無法播放這段音樂。</audio></dd>
+        <dt>1999 年原版</dt>
+        <dd><audio controls preload="none" src="music-ca04-pc.mp3" aria-label="Map_Ca04 的前 10 秒，1999 年原版">您的瀏覽器無法播放這段音樂。</audio></dd>
+      </dl>
+      <p class="note">站長聽來，復刻版的背景多了一層雜音。</p>
+    </figure>
+    <figure class="win">
+      <figcaption class="tb">Map_Ar09</figcaption>
+      <dl class="props">
+        <dt>2023 年復刻版</dt>
+        <dd><audio controls preload="none" src="music-ar09-remaster.mp3" aria-label="Map_Ar09 的前 10 秒，2023 年復刻版">您的瀏覽器無法播放這段音樂。</audio></dd>
+        <dt>1999 年原版</dt>
+        <dd><audio controls preload="none" src="music-ar09-pc.mp3" aria-label="Map_Ar09 的前 10 秒，1999 年原版">您的瀏覽器無法播放這段音樂。</audio></dd>
+      </dl>
+      <p class="note">站長聽來，這一首復刻版反而更透亮。</p>
+    </figure>
+  </div>
+  <h2 id="typos">錯字</h2>
+  <p>站長在遊戲裡看到一行字，「丈夫」只剩下一個「丈」：遊戲本身的文字就少了第二個字，繁體中文和簡體中文都一樣。</p>
+  <figure class="win fit">
+    <figcaption class="tb">Switch 原版與移植版：ESS3119 這一行</figcaption>
+    <p class="canvas"><img src="media/fix-ess3119.jpg" width="1200" height="808" alt="ESS3119 這一行，上為 Switch 原版，下為移植版：Switch 原版是「丈？」，移植版是「丈夫？」" loading="lazy" decoding="async"></p>
+  </figure>
+  <p class="note">上：Switch 原版　下：移植版。這是測試場景：這一行在故事的後段才出現，所以照它原本那一幕的文字顯示方式和對話框大小，印在開場的場景裡。</p>
+  <p>這件事引出了一次全文校對：遊戲的每一行，都由 AI 對照它的另外三種語言重新讀過，最後在 888 行裡修正了 1,556 處，其中繁體中文 604 處。方法、數字和更多例子，請看<a href="proofreading.html">全文校對</a>頁。</p>
+  <h2 id="checked">怎麼驗證</h2>
+  <p>這些改動在 2026 年 12 月於 Switch 版 4.0.6 上量測過：文字、字型、頭像對話、影格率、爆音和音樂各有檢查，結果見 <a href="https://github.com/nunchuk/swd3-port#how-it-was-checked">GitHub 專案頁</a>。</p>
+  <p class="totop"><a href="#top"><span aria-hidden="true">▲</span>回頁首</a></p>
+</main>
+<footer class="foot">
+  <p class="credit">《軒轅劍參 雲和山的彼端》由大宇資訊（Softstar）於 1999 年出品。本站是玩家自製的粉絲站，不是大宇資訊的官方網站。</p>
+  <p class="credit">GitHub 專案頁：<a href="https://github.com/nunchuk/swd3-port">nunchuk/swd3-port</a></p>
+  <div class="status">
+    <p>最後更新：<time datetime="2026-12-20">2026/12/20</time></p>
+    <p>本站不計算訪客，也不載入任何追蹤程式</p>
+    <p>最佳瀏覽效果：任何解析度、不需 JavaScript、沒有背景音樂</p>
+  </div>
+</footer>
+</body>
+</html>

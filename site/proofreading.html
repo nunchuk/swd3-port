@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no">
+<meta name="color-scheme" content="light">
+<title>全文校對 - 軒轅劍參粉絲站</title>
+<meta name="description" content="本站的 Mac 移植版在《軒轅劍參 雲和山的彼端》的 888 行文字裡做了 1,556 處修正（繁體中文 604 處）：起因、方法、數字、例子，以及暫不處理的部分。">
+<link rel="stylesheet" href="site.css">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="全文校對 - 軒轅劍參粉絲站">
+<meta property="og:description" content="本站的 Mac 移植版在《軒轅劍參 雲和山的彼端》的 888 行文字裡做了 1,556 處修正（繁體中文 604 處）：起因、方法、數字、例子，以及暫不處理的部分。">
+<meta property="og:image" content="https://swd3.201284.xyz/keyart.jpg">
+<meta property="og:locale" content="zh_TW">
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="mast">
+  <p class="logo"><a href="index.html">軒轅劍參<span class="seal">粉絲站</span></a></p>
+  <nav class="bar" aria-label="網站導覽">
+    <ul>
+      <li><a class="btn" href="index.html">首頁</a></li>
+      <li><a class="btn" href="download.html" aria-current="true">下載</a></li>
+      <li><a class="btn" href="story.html">故事</a></li>
+      <li><a class="btn" href="characters.html">人物</a></li>
+      <li><a class="btn" href="gameplay.html">玩法</a></li>
+      <li><a class="btn" href="versions.html">版本</a></li>
+      <li><a class="btn" href="about.html">關於本作</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main">
+  <h1>全文校對</h1>
+  <p>本站的 Mac 移植版，在《軒轅劍參 雲和山的彼端》的 888 行文字裡做了 1,556 處修正，其中繁體中文 604 處。這一頁說明校對的起因、方法、數字和例子。本頁的「原版」，指未經修改的 Switch 版 4.0.6；其他改動請看<a href="download.html#changes">下載</a>頁。</p>
+  <h2 id="typos">遊戲本身的錯字</h2>
+  <p>站長在遊戲裡看到一行字，「丈夫」只剩下一個「丈」。這不是顯示的問題：遊戲本身的文字就少了第二個字，繁體中文和簡體中文都一樣（日文和英文的那一行是完整的）。</p>
+  <figure class="win fit">
+    <figcaption class="tb">ESS3119 這一行</figcaption>
+    <p class="canvas"><img src="media/fix-ess3119.jpg" width="1200" height="808" alt="ESS3119 這一行，上為原版，下為移植版：原版是「丈？」，移植版是「丈夫？」" fetchpriority="high" decoding="async"></p>
+  </figure>
+  <p class="note">上：原版　下：移植版（圖上的英文標籤「Original」是原版，「nx-silicon」是移植版）</p>
+  <p>這件事引出了全文校對。其中一處修正是 ESS480 這一行，它原本少了一個「有」：</p>
+  <figure class="win fit">
+    <figcaption class="tb">ESS480 這一行</figcaption>
+    <p class="canvas"><img src="media/fix-ess480.jpg" width="1200" height="808" alt="ESS480 這一行，上為原版，下為移植版：補回了漏掉的「有」，原版是「那邊還一個」，移植版是「那邊還有一個」" loading="lazy" decoding="async"></p>
+  </figure>
+  <p class="note">上：原版　下：移植版</p>
+  <p>兩張都是測試場景：這兩行在故事的後段才會出現，所以照它們原本那一幕的文字顯示方式和對話框大小，印在開場的場景裡。</p>
+  <h2 id="method">方法</h2>
+  <p>遊戲的文字有繁體中文、簡體中文、日文和英文四種。每一行都和它的另外三種譯文並排，分成 24 份交給 AI 逐行閱讀；一處疑似的筆誤，只有在其他語言能看出那一行的意思時才算數。中文的發現，採用可信度高或中的，低的只在有公認出處等少數情況下採用；日文和英文的發現，只採用高可信度的。的／得、那／哪和你／妳這些遊戲本身就混著用的字，維持原樣。</p>
+  <p>遊戲引用的唐詩、《詩經》、《楚辭》、《孟子》、《心經》和星表《步天歌》，每一行都和維基文庫上至少兩種版本比對過；只要有版本作這種讀法，就保留遊戲原本的寫法。</p>
+  <h2 id="numbers">數字</h2>
+  <p>AI 共提出 1,604 項發現：採用 1,243 項、暫緩 355 項、駁回 6 項。採用的發現帶來 1,538 處修正，加上古籍查核的 18 處，共 1,556 處：繁體中文 604 處、簡體中文 944 處、日文 8 處、英文 0 處。最多的是錯字（522）、標點（335）和漏字（122）。</p>
+  <p>同一個名稱有兩種以上寫法的，全遊戲統一決定一次。下表的行數，是改動的繁體中文行數：</p>
+  <div class="tbl" tabindex="0" role="region" aria-labelledby="cap-names">
+    <table>
+      <caption id="cap-names">全遊戲統一決定的名稱</caption>
+      <thead><tr><th scope="col">原本</th><th scope="col">改為</th><th scope="col">行數</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">黑檀教</th><td>黑壇教</td><td>37</td></tr>
+        <tr><th scope="row">簽名版</th><td>簽名板</td><td>21</td></tr>
+        <tr><th scope="row">鬥戰聖佛</th><td>鬥戰勝佛</td><td>6</td></tr>
+        <tr><th scope="row">波希頓、波塞頓</th><td>波西頓</td><td>5</td></tr>
+        <tr><th scope="row">遽聞</th><td>據聞</td><td>4</td></tr>
+        <tr><th scope="row">吐吶</th><td>吐納</td><td>3</td></tr>
+        <tr><th scope="row">練妖壺</th><td>煉妖壺</td><td>1</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>古籍的版本查核也撤回了 AI 提出的六處修正：遊戲的寫法在某些版本裡查得到，例如「籠罩四野」和「觜雋」都維持原樣。</p>
+  <h2 id="examples">例子</h2>
+  <p>以下是簡短的片段，寫成「修正前 → 修正後」，並附上該行的編號。除非另有標明，都是繁體中文。</p>
+  <div class="tbl fixes" tabindex="0" role="region" aria-labelledby="cap-ex-missing">
+    <table>
+      <caption id="cap-ex-missing">漏字與多字</caption>
+      <thead><tr><th scope="col">編號</th><th scope="col">修正前 → 修正後</th><th scope="col">說明</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">PSS10064</th><td>波羅僧揭諦。 → 波羅揭諦。波羅僧揭諦。</td><td>《心經》的咒語少了一句</td></tr>
+        <tr><th scope="row">ESS144</th><td>燃燒著著 → 燃燒著</td><td>「著」重複了</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tbl fixes" tabindex="0" role="region" aria-labelledby="cap-ex-wrong">
+    <table>
+      <caption id="cap-ex-wrong">錯字與用錯的詞</caption>
+      <thead><tr><th scope="col">編號</th><th scope="col">修正前 → 修正後</th><th scope="col">說明</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">ESS2661</th><td>老納 → 老衲</td><td>僧人的自稱</td></tr>
+        <tr><th scope="row">ESS6282</th><td>慰寂聊 → 慰寂寥</td><td>寂寥，就是寂寞</td></tr>
+        <tr><th scope="row">ItemHelp524</th><td>雷廷萬均 → 雷霆萬鈞</td><td>這句成語錯了兩個字</td></tr>
+        <tr><th scope="row">ESS4551</th><td>疾危宮 → 疾厄宮</td><td>紫微斗數的宮位之一</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tbl fixes" tabindex="0" role="region" aria-labelledby="cap-ex-names">
+    <table>
+      <caption id="cap-ex-names">名稱</caption>
+      <thead><tr><th scope="col">編號</th><th scope="col">修正前 → 修正後</th><th scope="col">說明</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">ESS5366</th><td>達悉珣 → 達奚珣</td><td>這位唐朝官員的姓名</td></tr>
+        <tr><th scope="row">ItemHelp214</th><td>擊殺挪吒 → 擊殺哪吒</td><td>神話人物哪吒</td></tr>
+        <tr><th scope="row">ESS2180</th><td>歐亞馬家 → 歐馬亞家</td><td>這個家族的名稱，依遊戲其他地方的寫法</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tbl fixes" tabindex="0" role="region" aria-labelledby="cap-ex-classics">
+    <table>
+      <caption id="cap-ex-classics">古籍引文</caption>
+      <thead><tr><th scope="col">編號</th><th scope="col">修正前 → 修正後</th><th scope="col">出處</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">ESS5225</th><td>不叫胡馬渡陰山 → 不教胡馬度陰山</td><td>王昌齡〈出塞〉</td></tr>
+        <tr><th scope="row">ESS6350</th><td>不見管鮑 → 君不見管鮑</td><td>杜甫〈貧交行〉</td></tr>
+        <tr><th scope="row">ESS5775</th><td>主人何謂言少錢 → 主人何為言少錢</td><td>李白〈將進酒〉</td></tr>
+        <tr><th scope="row">ESS6118</th><td>縹有梅 → 摽有梅</td><td>《詩經》〈召南〉</td></tr>
+        <tr><th scope="row">ESS5767</th><td>白日招只 → 白日昭只</td><td>《楚辭》〈大招〉</td></tr>
+        <tr><th scope="row">ESS6041</th><td>天降大任 → 天將降大任</td><td>《孟子》〈告子下〉</td></tr>
+        <tr><th scope="row">PSS10071</th><td>四為後官 → 四為後宮</td><td>星表《步天歌》</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tbl fixes" tabindex="0" role="region" aria-labelledby="cap-ex-punct">
+    <table>
+      <caption id="cap-ex-punct">標點與簡體中文</caption>
+      <thead><tr><th scope="col">編號</th><th scope="col">修正前 → 修正後</th><th scope="col">說明</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">ESS3091</th><td>花卉種子那兒 → 花卉種子，那兒</td><td>兩句話連成了一句</td></tr>
+        <tr><th scope="row">ESS445（簡體）</th><td>就是！ ！ → 就是！！</td><td>連用的標點被空格隔開（237 行）</td></tr>
+        <tr><th scope="row">ItemName743（簡體）</th><td>干天神珠 → 乾天神珠</td><td>指天的「乾」，在轉成簡體時變成了「干」</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2 id="deferred">暫不處理</h2>
+  <p>有 355 項發現只是暫緩，不是駁回，留待下一輪再處理：多半是低可信度、沒有公認出處的中文發現（180 項），以及未達高可信度的日文和英文發現（81 項）；的／得、那／哪和代名詞的用法，也先維持原樣。</p>
+  <p>完整的修正對照表不公開，因為它的內容就是遊戲本身的文字。</p>
+  <p class="totop"><a href="#top"><span aria-hidden="true">▲</span>回頁首</a></p>
+</main>
+<footer class="foot">
+  <p class="credit">《軒轅劍參 雲和山的彼端》由大宇資訊（Softstar）於 1999 年出品。本站是玩家自製的粉絲站，不是大宇資訊的官方網站。</p>
+  <p class="credit">GitHub 專案頁：<a href="https://github.com/nunchuk/swd3-port">nunchuk/swd3-port</a></p>
+  <div class="status">
+    <p>最後更新：<time datetime="2026-12-20">2026/12/20</time></p>
+    <p>本站不計算訪客，也不載入任何追蹤程式</p>
+    <p>最佳瀏覽效果：任何解析度、不需 JavaScript、沒有背景音樂</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,392 @@
+/* 軒轅劍參粉絲站: ink-wash theme.
+   Rice paper and old-map parchment, ink, indigo from the logo's brush stroke, vermilion seals, a little ochre.
+   Every page follows the shared contract; this file only styles its classes. */
+
+/* ---------- Tokens and base ---------- */
+
+*,::before,::after{box-sizing:border-box}
+:root{
+  color-scheme:light;
+  --paper:#f5efe2;          /* 宣紙, the page */
+  --sheet:#fbf8f1;          /* a mounted sheet */
+  --ink:#231c17;            /* 墨 */
+  --ink-2:#4f443b;          /* 淡墨, secondary text */
+  --line:rgb(35 28 23 / .62);
+  --rule:rgb(35 28 23 / .2);
+  --dai:#2b4c6f;            /* 黛藍 */
+  --dai-wash:#5b84a8;       /* the brush stroke */
+  --zhu:#a8321e;            /* 朱砂 */
+  --seal:#b5351f;
+  --zhe:#82531f;            /* 赭石 */
+  --kai:"BiauKaiTC","BiauKai","Kaiti TC","STKaiti","DFKai-SB","標楷體","Songti TC","LiSong Pro","Noto Serif CJK TC","Noto Serif TC","PMingLiU",serif;
+  --song:"Songti TC","LiSong Pro","Noto Serif CJK TC","Noto Serif TC","Source Han Serif TC","PingFang TC","Microsoft JhengHei",serif;
+  --col:min(46rem,100% - 2.5rem);
+  --brush:url(brush.svg) 0 0/100% 100% no-repeat;
+  /* the ridge band (mountains.svg, 1600 x 260): its width and the matching height */
+  --mw:min(1800px,max(112vw,1100px));
+  --mh:min(292px,max(18.2vw,179px));
+  background:var(--paper) url(paper.svg);
+  color:var(--ink);
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+}
+body{margin:0;font:1.0625rem/1.9 var(--song);line-break:strict;overflow-wrap:break-word}
+a{color:var(--dai);text-decoration-thickness:1px;text-underline-offset:.24em;text-decoration-color:rgb(43 76 111 / .45)}
+a:visited{color:#6a3f66;text-decoration-color:rgb(106 63 102 / .45)}
+a:hover,a:active{color:var(--zhu);text-decoration-color:currentColor}
+:focus-visible{outline:2px solid var(--dai);outline-offset:3px}
+img,video{max-width:100%;height:auto}
+figure{margin:2rem 0}
+time{white-space:nowrap}
+p,li,dd,td{text-wrap:pretty}
+code{font:.875em/1.6 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.skip{position:absolute;top:-99px;left:.5rem;z-index:9;padding:.4rem .9rem;background:var(--sheet);border:1px solid var(--ink);color:var(--ink);font-family:var(--kai)}
+.skip:focus{top:.5rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ---------- Masthead: key art, logo over misty ridges, nav, welcome ---------- */
+
+/* a faint old-map wash above the ridges, as behind the key art */
+.mast{text-align:center;background:linear-gradient(rgb(231 220 192 / .9),rgb(231 220 192 / 0) calc(var(--mh) + 4rem)) no-repeat}
+.mast>.banner{margin-top:2.25rem}
+.banner{position:relative;z-index:1;width:fit-content;max-width:calc(100% - 2.5rem);margin:0 auto;padding:6px;line-height:0;background:var(--sheet);border:1px solid var(--line);box-shadow:inset 0 0 0 3px var(--sheet),inset 0 0 0 4px var(--rule),0 18px 40px -22px rgb(50 35 20 / .55)}
+.banner img{width:464px}
+.logo{position:relative;isolation:isolate;margin:0;padding:calc(var(--mh) - 5rem) 1rem .6rem;color:var(--ink);font:400 3.5rem/1.25 var(--kai);letter-spacing:.1em;background:url(mountains.svg) center bottom/var(--mw) auto no-repeat}
+.banner+.logo{margin-top:calc(7.5rem - var(--mh))}
+/* the indigo brush stroke behind the name, as in the game's logo */
+.logo::after{content:"";position:absolute;z-index:-1;left:calc(50% - 3.2em);bottom:.55em;width:6.6em;height:.52em;background:var(--dai-wash);opacity:.8;-webkit-mask:var(--brush);mask:var(--brush)}
+.logo a{color:inherit;text-decoration:none}
+.logo a:hover{color:inherit}
+.seal{display:inline-block;box-sizing:content-box;width:2em;height:2em;margin-left:.25em;padding:.17em;background:var(--seal);color:#fbf6ec;font-size:.43em;line-height:1;letter-spacing:0;text-align:center;vertical-align:.18em;writing-mode:vertical-rl;-webkit-mask:url(seal.svg) 0 0/100% 100%;mask:url(seal.svg) 0 0/100% 100%;transform:rotate(-4deg)}
+
+.bar{width:fit-content;max-width:calc(100% - 2rem);margin:.9rem auto 0;padding:6px 1.25rem;font-family:var(--kai);background:
+  linear-gradient(var(--line) 0 0) 0 0/100% 2px no-repeat,
+  linear-gradient(var(--line) 0 0) 0 4px/100% 1px no-repeat,
+  linear-gradient(var(--line) 0 0) 0 calc(100% - 4px)/100% 1px no-repeat,
+  linear-gradient(var(--line) 0 0) 0 100%/100% 2px no-repeat}
+.bar ul{display:grid;grid-template-columns:repeat(7,auto);justify-content:center;margin:0;padding:0;list-style:none}
+.bar li{display:flex;justify-content:center}
+.bar li+li{border-left:1px solid var(--rule)}
+/* letter-spacing trails the last character: text-indent puts the label back in the middle */
+.bar .btn{position:relative;display:flex;align-items:center;justify-content:center;min-height:3.25rem;padding:.3rem clamp(.85rem,1.8vw,1.35rem);background:none;border:0;box-shadow:none;color:var(--ink);font:1.25rem/1.3 var(--kai);letter-spacing:.06em;text-indent:.06em;white-space:nowrap;text-decoration:none}
+.bar .btn::after{content:"";position:absolute;left:20%;right:20%;bottom:.45rem;height:.32rem;background:var(--dai-wash);opacity:0;-webkit-mask:var(--brush);mask:var(--brush)}
+.bar .btn:hover{color:var(--dai)}
+.bar .btn:hover::after{opacity:.75}
+/* the current page (or the section a subpage belongs to): a vermilion 朱文 seal frame */
+.bar .btn:is([aria-current=page],[aria-current=true]){color:var(--zhu)}
+.bar .btn:is([aria-current=page],[aria-current=true])::before{content:"";position:absolute;inset:.35rem .45rem;border:1.5px solid currentColor;box-shadow:inset 0 0 0 2px var(--paper),inset 0 0 0 2.75px rgb(168 50 30 / .55)}
+.bar .btn:is([aria-current=page],[aria-current=true])::after{display:none}
+.bar .btn:focus-visible{outline-offset:-3px}
+
+.welcome{display:flex;align-items:center;justify-content:center;gap:.9rem;margin:1.6rem 0 0;padding:0 1rem;color:var(--zhe);font:1.375rem/1.5 var(--kai);letter-spacing:.1em}
+.welcome::before,.welcome::after{content:"";flex:none;width:3.2em;height:1em;background:currentColor;opacity:.75;-webkit-mask:url(cloud.svg) center/contain no-repeat;mask:url(cloud.svg) center/contain no-repeat}
+.welcome::before{transform:scaleX(-1)}
+
+/* ---------- Page column and headings ---------- */
+
+main,.foot>*{width:var(--col);margin-inline:auto}
+main{padding-bottom:.5rem}
+main::after{content:"";display:block;clear:both}
+h1,h2,h3,h4{font-family:var(--kai);font-weight:400;text-wrap:balance}
+h1,h2{word-break:keep-all;overflow-wrap:anywhere}
+h1{margin:3.25rem 0 2.25rem;font-size:2.5rem;line-height:1.35;letter-spacing:.06em;text-align:center}
+h1::after{content:"";display:block;width:12rem;max-width:70%;height:.75rem;margin:.9rem auto 0;background:url(rule.svg) center/contain no-repeat}
+h2{position:relative;clear:both;margin:3.75rem 0 1.25rem;padding:0 0 .55rem;font-size:1.75rem;line-height:1.4;letter-spacing:.02em}
+h2::before{content:"";display:inline-block;width:.42em;height:.42em;margin-right:.55em;vertical-align:.16em;background:var(--seal);border-radius:1px;transform:rotate(45deg)}
+h2::after{content:"";position:absolute;left:-.3rem;bottom:0;width:min(10em,80%);height:.4rem;background:var(--dai-wash);opacity:.6;-webkit-mask:var(--brush);mask:var(--brush)}
+h3{margin:2.5rem 0 .75rem;color:var(--dai);font-size:1.375rem;line-height:1.45}
+h4{margin:1.75rem 0 .5rem;color:var(--zhe);font-size:1.125rem;line-height:1.5}
+
+/* ---------- Panels: mounted sheets with a fine double ink frame ---------- */
+
+.win{margin:2rem 0;padding:6px 6px 1rem;background:var(--sheet);border:1px solid var(--line);box-shadow:inset 0 0 0 3px var(--sheet),inset 0 0 0 4px var(--rule),0 1px 2px rgb(60 40 20 / .08),0 14px 30px -20px rgb(60 40 20 / .45)}
+.win>:where(p,ul,ol,dl,div,blockquote):not(.canvas){margin-inline:.9rem}
+.win>:where(:last-child){margin-bottom:0}
+.tb{position:relative;isolation:isolate;margin:0 0 .9rem;padding:.42rem 1rem .48rem;color:var(--ink);font:400 1.0625rem/1.5 var(--kai);letter-spacing:.02em;text-align:left;word-break:keep-all;overflow-wrap:anywhere}
+.hero>.tb{font-size:1.375rem;padding-block:.5rem .55rem}
+.tb::before{content:"";position:absolute;inset:0;z-index:-1;background:#c9d6df;-webkit-mask:var(--brush);mask:var(--brush)}
+/* an h2 title strip (the download dialog) drops the section heading's diamond and brush line */
+h2.tb::before{width:auto;height:auto;margin:0;border-radius:0;transform:none}
+h2.tb::after{display:none}
+.canvas{margin:0;padding:5px;line-height:0;text-align:center;background:#fffdf8;box-shadow:inset 0 0 0 1px var(--rule)}
+.tb+.canvas{margin-top:-.25rem}
+.win>.canvas+*{margin-top:.9rem}
+.fit{width:fit-content;max-width:100%;margin-inline:auto}
+.float{float:right;width:min(18rem,45%);margin:.5rem 0 1.25rem 1.75rem}
+.pair{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:1.25rem 1.5rem;margin:2rem 0}
+.pair>.win{margin:0}
+.note{margin:1rem 0 1.5rem;padding-left:.9rem;border-left:2px solid rgb(130 83 31 / .45);color:var(--ink-2);font-size:.9375rem;line-height:1.8}
+.win+.note{margin-top:-.75rem}
+.win>.note{margin-inline:.9rem;border:0;padding:0}
+.win>.note:last-child{margin-bottom:0}
+.tip{position:relative;width:fit-content;max-width:100%;margin:1.25rem 0;padding:.4rem .9rem .4rem 1.9rem;background:rgb(43 76 111 / .06);border:1px solid rgb(43 76 111 / .28);color:var(--ink-2);font-size:.9375rem;line-height:1.7}
+.tip::before{content:"";position:absolute;left:.8rem;top:calc(.4rem + .85em - .25rem);width:.5rem;height:.5rem;background:var(--seal);transform:rotate(45deg)}
+
+/* verse: set vertically on a vermilion-ruled sheet (朱絲欄) */
+.poem{--lh:2.3em;--r:rgb(168 50 30 / .4);writing-mode:vertical-rl;width:fit-content;max-width:100%;max-height:22em;margin:2.25rem auto;padding:1.1em 0;overflow-x:auto;color:var(--ink);font:1.25rem/var(--lh) var(--kai);letter-spacing:.14em;text-align:start;background:repeating-linear-gradient(to left,#0000 0 calc(var(--lh) - 1px),var(--r) 0 var(--lh));border:1px solid var(--r);border-left:0;outline:1px solid rgb(168 50 30 / .25);outline-offset:3px}
+blockquote.poem>p{margin:0}
+
+.props{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:0 1.25rem;margin:1rem 0}
+.props dt,.props dd{padding:.32rem 0;border-bottom:1px dotted var(--rule)}
+.props dt{color:var(--zhe);font-family:var(--kai)}
+.props dd{margin:0}
+
+/* comparisons may spread wider than the text column */
+.vs{--w:min(62rem,100vw - 2.5rem);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13.5rem),1fr));gap:1.25rem;width:var(--w);margin:1.5rem calc((100% - var(--w)) / 2) 2rem}
+.vs>.win{margin:0}
+.vs .props{grid-template-columns:minmax(0,1fr);font-size:1rem;line-height:1.7}
+.vs .props dt{padding:.45rem 0 0;border:0;font-size:.9375rem}
+.vs .props dd{padding:0 0 .45rem}
+
+.news{margin:1rem 0 1.5rem;padding:0;list-style:none}
+.news li{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.85rem;padding:.55rem 0;border-bottom:1px solid var(--rule)}
+.news li:first-child{border-top:1px solid var(--rule)}
+.news li>span:first-child{color:var(--seal);font-size:.7em}
+.news time{color:var(--zhe);font-family:var(--kai);font-variant-numeric:tabular-nums}
+.news li>span:last-child{flex:1 1 18rem}
+
+/* ---------- Characters ---------- */
+
+.hero{padding-bottom:1.25rem}
+.hc-body{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.5rem;align-items:start;margin-inline:.9rem}
+.hero:nth-of-type(even) .hc-body{grid-template-columns:minmax(0,1fr) auto}
+.hero:nth-of-type(even) .hc-main{order:2}
+/* the portrait hangs like a small scroll */
+.hc-main{margin:0;padding:.9rem .55rem 1.1rem;background:#e7e2d3;border-block:4px solid #4a3a2e;border-radius:2px;box-shadow:inset 0 0 0 1px rgb(35 28 23 / .25),0 10px 18px -12px rgb(60 40 20 / .6)}
+.hc-main img{display:block;width:15rem;height:auto;outline:1px solid rgb(35 28 23 / .3)}
+.hc-text>:first-child{margin-top:0}
+.hc-text>:last-child{margin-bottom:0}
+.hc-text .poem{float:right;margin:4px 4px 1rem 1.75rem;font-size:1.125rem}
+/* on cards with the portrait at the right, the poem goes to the outer (left) edge */
+.hero:nth-of-type(even) .hc-text .poem{float:left;margin:4px 1.75rem 1rem 4px}
+.hc-text .props+p{clear:both}
+.cast{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));gap:1.25rem;margin:1.5rem 0 2rem;padding:0;list-style:none}
+.cast>.win,.cast>li>.win{display:grid;grid-template-columns:auto minmax(0,1fr);align-content:start;column-gap:.8rem;height:100%;margin:0}
+.cast .tb{grid-column:1/-1}
+.cast .canvas{align-self:start;margin:0 0 0 .5rem}
+.cast .canvas img{width:5rem}
+.cast .win>p:not(.canvas){margin:0 .8rem 0 0;font-size:.9375rem;line-height:1.75}
+
+/* ---------- Comparisons: tab flipper, waveforms ---------- */
+
+.flip{display:grid;grid-template-columns:auto auto 1fr;align-items:end;width:max-content;max-width:100%;margin:2rem auto 0}
+.flip input{position:absolute;align-self:start;opacity:0;pointer-events:none}
+.flip label{position:relative;margin-right:-1px;padding:.35rem 1.15rem .4rem;background:rgb(231 220 192 / .55);border:1px solid var(--rule);border-bottom:0;color:var(--ink-2);font:1rem/1.45 var(--kai);letter-spacing:.06em;text-align:center;cursor:pointer}
+.flip small{display:block;color:var(--ink-2);font:.8125rem/1.4 var(--song);letter-spacing:0}
+.flip label:hover{color:var(--dai)}
+.flip :checked+label{z-index:1;margin-bottom:-1px;padding-block:.5rem .55rem;background:var(--sheet);border-color:var(--line);border-top:2px solid var(--zhu);color:var(--zhu)}
+.flip :focus-visible+label{outline:2px solid var(--dai);outline-offset:-5px}
+.sheet{grid-column:1/-1;padding:.6rem;background:var(--sheet);border:1px solid var(--line);box-shadow:0 14px 30px -20px rgb(60 40 20 / .45)}
+.scroll{overflow-x:auto;padding:5px;line-height:0;background:#fffdf8;box-shadow:inset 0 0 0 1px var(--rule)}
+.stack,.cap{display:grid}
+.stack>*,.cap>*{grid-area:1/1}
+.cap{margin:.6rem .3rem 0;color:var(--ink-2);font-size:.9375rem;line-height:1.6;contain:inline-size}
+.flip input:first-of-type:checked~.sheet .b,.flip input:last-of-type:checked~.sheet .a{visibility:hidden}
+.flip+.tip,.flip+.note{margin-inline:auto}
+.waves{line-height:0}
+.waves img{display:block;width:100%;mix-blend-mode:multiply}
+.waves .canvas,.wave{margin:0;padding:5px;background:#fffdf8;box-shadow:inset 0 0 0 1px var(--rule)}
+.wave-label{margin:.6rem 0 .25rem;color:var(--ink-2);font:.9375rem/1.5 var(--kai)}
+
+/* ---------- Tables: thin ink rules, three-line style ---------- */
+
+/* edge shadows appear only while a wide table can scroll */
+.tbl{--bg:var(--paper);overflow-x:auto;margin:1.5rem 0 2rem;background:linear-gradient(90deg,var(--bg) 40%,#0000) 0 0/2rem 100% no-repeat local,linear-gradient(270deg,var(--bg) 40%,#0000) 100% 0/2rem 100% no-repeat local,radial-gradient(farthest-side at 0 50%,rgb(35 28 23 / .16),#0000) 0 0/.8rem 100% no-repeat scroll,radial-gradient(farthest-side at 100% 50%,rgb(35 28 23 / .16),#0000) 100% 0/.8rem 100% no-repeat scroll}
+:where(.win,.pane,.sheet) .tbl{--bg:var(--sheet)}
+.tbl:focus-visible{outline-offset:4px}
+/* table text at the body's size (17 px, 16 px on phones); the caption a step above it */
+table{width:100%;border-collapse:collapse;border-block:2px solid var(--line);font-size:1em;line-height:1.7}
+caption{padding:0 0 .55rem;color:var(--ink);font:1.125rem/1.5 var(--kai);text-align:left}
+th,td{padding:.55rem .85rem;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top;word-break:keep-all}
+th:first-child,td:first-child{padding-left:.25rem}
+thead th{padding-block:.6rem;border-bottom:1px solid var(--line);color:var(--dai);font:400 1em/1.5 var(--kai);white-space:nowrap}
+tbody th{font-weight:400;font-family:var(--kai)}
+tbody tr:last-child>*{border-bottom:0}
+.num{display:block;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+/* the proofreading examples share one shape (編號 | 修正前 → 修正後 | 說明): same columns in every table */
+@media (min-width:601px){
+  .fixes table{table-layout:fixed}
+  .fixes th:first-child{width:8rem}
+  .fixes th:nth-child(2){width:42%}
+  /* a wide table keeps within the text column at the body's size: slightly narrower gaps */
+  .wide :is(th,td){padding-right:.55rem}
+  .wide :is(th,td)+*{padding-left:.55rem}
+}
+
+/* ---------- Spoilers and buttons ---------- */
+
+.btn{display:inline-block;min-height:44px;padding:.55rem 1.3rem;background:var(--sheet);border:1px solid var(--line);box-shadow:inset 0 0 0 2px var(--sheet),inset 0 0 0 3px var(--rule);color:var(--ink);font:1.0625rem/1.5 var(--kai);letter-spacing:.02em;text-decoration:none;cursor:pointer}
+.btn:hover{color:var(--dai);border-color:var(--dai)}
+.spoil{margin:2rem 0}
+.spoil>summary{display:flex;align-items:center;gap:.7rem;width:fit-content;max-width:100%;list-style:none}
+.spoil>summary::-webkit-details-marker{display:none}
+.spoil>summary::before{content:"";flex:none;width:.45em;height:.45em;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translate(-.1em,0) rotate(-45deg)}
+.spoil[open]>summary{color:var(--zhu);border-color:var(--zhu)}
+.spoil[open]>summary::before{transform:translate(0,-.12em) rotate(45deg)}
+.pane{margin-top:.8rem;padding:.4rem 1.5rem;background:var(--sheet);border:1px solid var(--rule);border-left:3px solid rgb(91 132 168 / .7)}
+/* the default button: a vermilion 白文 seal (pale characters cut into red), its edge as rough as the logo's seal */
+.btn.default{position:relative;isolation:isolate;min-width:9em;padding:.6rem 2rem .65rem;background:none;border-color:#0000;box-shadow:none;color:#fbf6ec;font-size:1.25rem;letter-spacing:.3em;text-indent:.3em;text-align:center}
+.btn.default::before,.btn.default::after{content:"";position:absolute;z-index:-1;pointer-events:none}
+/* the seal's rough edge only: a solid inner layer fills its speckles, which a wide button would stretch into streaks */
+.btn.default::before{--m:url(seal.svg) 0 0/100% 100% no-repeat,linear-gradient(#000 0 0) center/calc(100% - 12px) calc(100% - 12px) no-repeat;inset:0;background:var(--seal);-webkit-mask:var(--m);mask:var(--m)}
+.btn.default::after{inset:5px;border:1px solid rgb(251 246 236 / .55)}
+.btn.default:hover{color:#fff;border-color:#0000}
+.btn.default:hover::before{background:#8e2715}
+.btn.default:active{transform:translateY(1px)}
+
+/* ---------- Download dialog, three-way comparisons, the home page video ---------- */
+
+.get{display:flex;justify-content:center;margin:1.75rem 0}
+.dlg{max-width:34rem;margin-inline:auto;padding-bottom:1.25rem}
+.dlg>.tb{font-size:1.25rem}
+.dlg-body{container-type:inline-size}
+.file{display:flex;align-items:center;gap:.8rem;margin:.25rem 0 0;padding-bottom:.8rem;border-bottom:1px solid var(--rule);font-weight:600;line-height:1.5;overflow-wrap:anywhere}
+.file img{flex:none;width:2.75rem}
+.dlg .props{margin:.4rem 0 0}
+/* the SHA-256 in two even lines of 32 digits, smaller where even 32 do not fit */
+.dlg dd code{display:block;max-width:32ch;font-size:min(.875em,100cqi / 20);word-break:break-all}
+.dlg .get{margin:1.4rem 0 0}
+/* three panels side by side (1999 / 2023 / the port), wider than the text column */
+.trio{--w:min(62rem,100vw - 2.5rem);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;width:var(--w);margin:2rem calc((100% - var(--w)) / 2)}
+.trio>.win{margin:0}
+.trio .canvas img{width:100%}
+.clip{width:fit-content;max-width:min(45rem,100%);margin-inline:auto}
+
+/* ---------- Counter: numerals on vermilion-ruled manuscript paper (稿紙) ---------- */
+
+.counter{text-align:center}
+.counter h2::after{left:50%;transform:translateX(-50%)}
+.odo{--cell:1.6em;display:block;width:calc(6 * var(--cell));margin:1.5rem auto 1rem;padding-left:calc((var(--cell) - 1ch) / 2);color:var(--ink);font:1.75rem/var(--cell) var(--kai);letter-spacing:calc(var(--cell) - 1ch);text-align:left;white-space:nowrap;background:linear-gradient(90deg,rgb(168 50 30 / .55) 1px,#0000 1px) 0 0/var(--cell) 100%;border:1px solid rgb(168 50 30 / .55);border-left:0;box-shadow:0 0 0 3px var(--paper),0 0 0 4px rgb(168 50 30 / .35)}
+.counter .odo+p{color:var(--ink-2)}
+
+/* ---------- Footer: ridges again, a colophon with a seal ---------- */
+
+.totop{margin:3rem 0 0;text-align:right;font-family:var(--kai)}
+.totop a{color:var(--ink-2);text-decoration:none}
+.totop a:hover{color:var(--zhu)}
+.totop span{margin-right:.35em;color:var(--seal);font-size:.75em}
+.foot{margin-top:0;padding:calc(var(--mh) + .25rem) 0 3rem;color:var(--ink-2);font-size:.875rem;line-height:1.85;text-align:center;background:url(mountains.svg) center top/var(--mw) auto no-repeat}
+.credit{margin:0 auto;text-wrap:balance}
+.status{display:flex;flex-direction:column;align-items:flex-end;margin-top:2rem;padding-right:3.6rem;position:relative;min-height:3rem;font-family:var(--kai);font-size:.9375rem;line-height:1.7;text-align:right}
+.status p{margin:0;text-wrap:balance}
+.status::after{content:"";position:absolute;right:0;bottom:.2rem;width:2.8rem;height:2.8rem;background:url(stamp.svg) center/contain no-repeat;transform:rotate(3deg)}
+
+/* ---------- Motion (only when allowed) ---------- */
+
+@media (prefers-reduced-motion:no-preference){
+  .welcome>span{animation:ink 1.8s ease-out both}
+  .welcome::before{animation:drift-l 2.2s ease-out both}
+  .welcome::after{animation:drift-r 2.2s ease-out both}
+  .bar .btn::after{transition:opacity .25s}
+  .bar .btn:hover::after{transition-duration:.15s}
+}
+@keyframes ink{from{opacity:0;filter:blur(5px)}}
+@keyframes drift-l{from{opacity:0;transform:scaleX(-1) translateX(1.5em)}}
+@keyframes drift-r{from{opacity:0;transform:translateX(-1.5em)}}
+
+/* ---------- Narrow screens ---------- */
+
+@media (max-width:640px){
+  /* two rows, 4 + 3: the last item (關於本作, four characters) takes two cells */
+  .bar{width:min(30rem,var(--col));padding-inline:0}
+  .bar ul{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .bar li:last-child{grid-column:span 2}
+  .bar li+li{border-left:0}
+  .bar li:not(:nth-child(4n+1)){border-left:1px solid var(--rule)}
+  .bar li:nth-child(n+5){border-top:1px solid var(--rule)}
+  .bar .btn{min-height:3rem;padding-inline:.9rem;font-size:1.2rem}
+}
+@media (max-width:860px){
+  .trio{--w:min(40rem,100%);grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:760px){
+  .float{float:none;width:min(18rem,100%);margin:2rem auto}
+  /* narrow columns cannot hold whole phrases: break between characters as usual */
+  th,td{word-break:normal}
+  :root{--mw:1000px;--mh:163px}
+  .logo{padding-top:calc(var(--mh) - 4rem);font-size:2.75rem}
+  .banner+.logo{margin-top:calc(6rem - var(--mh))}
+}
+/* hero cards stack on narrow screens (print keeps the two columns, with a smaller portrait) */
+@media screen and (max-width:760px){
+  .hc-body,.hero:nth-of-type(even) .hc-body{grid-template-columns:minmax(0,1fr)}
+  .hc-body .hc-main,.hero:nth-of-type(even) .hc-main{order:0;width:fit-content;margin-inline:auto}
+  .hc-text .poem,.hero:nth-of-type(even) .hc-text .poem{float:none;margin:4px auto 1.5rem}
+}
+@media (max-width:600px){
+  :root{--col:calc(100% - 2rem)}
+  body{font-size:1rem;line-height:1.85}
+  .mast>.banner{margin-top:1rem}
+  .banner{max-width:var(--col);padding:4px;box-shadow:inset 0 0 0 2px var(--sheet),inset 0 0 0 3px var(--rule),0 12px 24px -16px rgb(50 35 20 / .55)}
+  :root{--mw:680px;--mh:111px}
+  .logo{padding:calc(var(--mh) - 3.3rem) .5rem .4rem;font-size:2.25rem}
+  .banner+.logo{margin-top:calc(4.6rem - var(--mh))}
+  .welcome{font-size:1.125rem;letter-spacing:.1em;gap:.6rem}
+  .welcome::before,.welcome::after{width:2.4em}
+  h1{margin:2.25rem 0 1.75rem;font-size:1.875rem;letter-spacing:.08em}
+  h2{margin-top:3rem;font-size:1.4rem}
+  h3{font-size:1.2rem}
+  .poem{font-size:1.125rem}
+  /* at most a fifth of the column, so a five-column table still fits a phone */
+  th,td{min-width:min(5em,(100vw - 2rem) / 5);padding:.45rem .55rem}
+  caption{font-size:1.0625rem}
+  .wide>table{min-width:36rem}
+  .pane{padding-inline:1rem}
+  .vs{--w:100%}
+  .dlg .props{grid-template-columns:minmax(0,1fr)}
+  .dlg .props dt{padding:.45rem 0 0;border:0;font-size:.9375rem}
+  .dlg .props dd{padding:0 0 .45rem}
+  .hc-main img{width:12rem}
+  .status{align-items:center;padding:0 0 3.6rem;text-align:center}
+  .status::after{right:calc(50% - 1.4rem);bottom:0}
+}
+@media (max-width:400px){
+  .logo{font-size:2rem;letter-spacing:.1em}
+  .welcome{font-size:1rem;letter-spacing:.06em;gap:.45rem}
+  .welcome::before,.welcome::after{width:2em}
+  h1{font-size:1.75rem}
+  /* narrower gaps keep the three-column tables within 320 px at the larger text */
+  th,td{padding-inline:.4rem}
+}
+
+/* ---------- Forced colours ---------- */
+
+@media (forced-colors:active){
+  .logo::after,.bar .btn::after,.welcome::before,.welcome::after,h1::after,h2::after,.tb::before,.status::after{display:none}
+  .seal{-webkit-mask:none;mask:none;border:1px solid;transform:none}
+  h2::before,.tip::before{forced-color-adjust:none;background:CanvasText;-webkit-mask:none;mask:none}
+  .tb{border-bottom:1px solid}
+  .flip :checked+label{forced-color-adjust:none;background:Highlight;color:HighlightText}
+  .btn.default{border-color:currentColor}
+  .btn.default::before,.btn.default::after{display:none}
+  .odo{background:none;border:1px solid}
+}
+
+/* ---------- Print ---------- */
+
+@media print{
+  :root{background:#fff}
+  .mast{background:none}
+  .skip,.bar,.welcome,.totop,.get,.logo::after,.welcome::before,.welcome::after,h2::after,.tb::before{display:none}
+  .logo,.foot{padding-top:0;background:none}
+  .banner+.logo{margin-top:0;padding-top:.5rem}
+  .seal,.status::after,h2::before{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .win,.sheet,.banner{box-shadow:none}
+  .tb{border-bottom:1px solid}
+  .tbl,.scroll{overflow:visible;background:none}
+  .stack,.cap,.cap>*{display:block}
+  .sheet .a,.sheet .b{visibility:visible!important}
+  .flip label{display:none}
+  h2,h3{break-after:avoid}
+  .win{break-inside:avoid}
+  /* hero cards are too tall to keep whole: let them break, but not inside the portrait, poem or facts */
+  .hero{break-inside:auto}
+  .hc-main,.hc-text .poem,.hc-text .props{break-inside:avoid}
+  .hc-main img{width:11rem}
+  .spoil::details-content{content-visibility:visible}
+  .spoil>summary::before{display:none}
+}
+
+/* Audio players (2026-12-20) */
+
+.win audio{display:block;width:100%}

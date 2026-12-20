@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 40" preserveAspectRatio="none">
+<filter id="e" x="-2%" y="-20%" width="104%" height="140%">
+<feTurbulence type="fractalNoise" baseFrequency=".035 .12" numOctaves="2" seed="4"/>
+<feDisplacementMap in="SourceGraphic" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+</filter>
+<filter id="d" x="-2%" y="-20%" width="104%" height="140%">
+<feTurbulence type="fractalNoise" baseFrequency=".004 .32" numOctaves="2" seed="8"/>
+<feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 5 0 0 0 -2.1"/>
+<feComposite in="SourceGraphic" operator="in"/>
+</filter>
+<linearGradient id="g" x1="0" x2="1"><stop offset=".5" stop-color="#fff"/><stop offset=".88" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<mask id="m"><rect width="400" height="40" fill="url(#g)"/></mask>
+<symbol id="s" viewBox="0 0 400 40"><path d="M5 21C4 11 12 6 28 6C120 3 250 6 330 9C362 10 386 13 399 18C387 24 362 28 330 30C250 34 120 37 28 35C12 35 5 30 5 21Z"/></symbol>
+<g filter="url(#e)">
+<use href="#s" width="400" height="40" mask="url(#m)"/>
+<use href="#s" width="400" height="40" filter="url(#d)"/>
+</g>
+</svg>
