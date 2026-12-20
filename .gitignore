@@ -8,3 +8,7 @@ __pycache__/
 
 # OS
 .DS_Store
+._*
+
+# A locally assembled website (the Pages workflow assembles its own)
+_site/

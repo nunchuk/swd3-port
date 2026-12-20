@@ -56,6 +56,9 @@ All notable changes to this project are documented here, following the
 - `README.md`: the Steam header as its banner, the website's address, and a section "On a Mac" (no settings window,
   Traditional Chinese, the Steam remaster's keys, two Joy-Cons as one controller), which the build gained on
   2026-12-17. `media/steam-header.jpg` is listed in `SOURCES.tsv`.
+- `.github/workflows/pages.yml`: publishes `site/` with `media/` beside it to GitHub Pages on each push to `main` or
+  by hand, as rich4-port's does, and refuses to deploy unless the repository's Pages custom domain is
+  swd3.201284.xyz, so nothing lands on the account's default address. `_site/` and `._*` are gitignored.
 - `README.md`: the showcase of the nx-silicon changes to 軒轅劍參 雲和山的彼端 (Switch 4.0.6): text 1.35 times larger,
   portrait lines inside their background, 30 fps, the end-of-battle crackle, the game's own typos, the full-text
   proofreading (method, numbers, 29 short examples), the network features switched off, and how each was checked.
